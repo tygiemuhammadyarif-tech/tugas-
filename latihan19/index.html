@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalkulator nilai mahasiswa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.win.css">
+    <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> kalkulator nilai mahasiswa</h1>
+        </header>
+
+        <div class="content">
+            <section class="input-selection">
+                <h2><i class="fas fa-edit"></i>input nilai</h2>
+
+                <div class="form-group">
+                    <label for="nama">nama mahasiswa</label>
+                    <input type="text" id="nama" placeholder="masukan nama mahasiswa">
+                </div>
+
+                <div class="form-group">
+                    <label for="nim"></label>
+                    <input type="text" id="nim" placeholder="masukan nim mahasiswa">
+                </div>
+
+                <div class="form-group">
+                    <label for="tugas">nilai tugas<span class="range-info">(0-100)</span></label>
+                    <input type="number" id="tugas" min="0" max="100" placeholder="masukan nilai tugas">
+                </div>
+
+                <div class="form-group">
+                    <label for="uts">nilai uts<span class="range-info">(0-100)</span></label>
+                    <input type="number" id="uts" min="0" max="100" placeholder="masukan nilai uts">
+                </div>
+
+                <div class="form-group">
+                    <label for="uas">nilai uas<span class="range-info">(0-100)</span></label>
+                    <input type="number" id="uas" min="0" max="100" placeholder="masukan nilai uas">
+                </div>
+
+                <div class="form-group">
+                    <label for="kehadiran">persentase kehadiran <span class="range-info">(0-100)</span></label>
+                    <input type="number" id="kehadiran" min="0" max="100" placeholder="masukan persentase kehadiran">
+                </div>
+
+                <div class="bottom-group">
+                    <button class="calculate-btn" id="hitungbtn">
+                        <i class="fas fa-calculator"></i> hitung nilai
+                    </button>
+                    <button class="reset-btn" id="resetbtn">
+                        <i class="fas fa-redo"></i> reset form
+                    </button>
+                </div>  
+            </section>
+            <section class="result-section">
+                <h2><i class="fas fa-chart-line"></i>hasil perhitungan</h2>
+
+                <div class="result-display">
+                    <p id="resultitle">masukan data nilai terlebih dahulu</p>
+
+                    <div class="nilai-final" id="nilaifinal">-</div>
+                    <div class="grade" id="gradedisplay">-</div>
+                    <div class="status" id="statusdisplay">-</div>
+
+                    <div class="details">
+                        <h3>detail perhitungan</h3>
+                        <div class="detail-item">
+                            <span>nilai tugas (20%):</span>
+                            <span id="detailtugas">-</span>
+                        </div>
+                         <div class="detail-item">
+                            <span>nilai uts (30%):</span>
+                            <span id="detailUTS">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>nilai uas (40%):</span>
+                            <span id="detailUAS">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>kehadiran (10%):</span>
+                            <span id="detailkehadiran">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-info-circle"></i>kriteria penilaian</h3>
+                    <ul>
+                        <li><strong>A</strong>: 85 - 100 (lulus)</li>
+                        <li><strong>B</strong>: 70 - 84 (lulus)</li>
+                        <li><strong>C</strong>: 60 - 69 (lulus)</li>
+                        <li><strong>D</strong>: 50 - 59 (tidak lulus)</li>
+                        <li><strong>E</strong>: 0 - 49 (tidak lulus)</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>rumus:</strong> (tugas x 20%) + (uts x 30%) + (uas x 40%) + (kehadiran x 10%)</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>program kalkulator nilai mahasiswa &copy;2023 | dibuat dengan HTML, CSS,dan Javascript</p>
+        </footer>
+    </div>
+    <script src="hitungmahasiswa.js"></script>
+</body>
+</html>

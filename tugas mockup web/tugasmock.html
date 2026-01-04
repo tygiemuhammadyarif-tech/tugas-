@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mockup Portal News - Div & CSS</title>
+<style>
+  :root{
+    --red:#d9302a;
+    --muted:#f4f4f4;
+    --card-bg:#ffffff;
+    --text:#222;
+    --accent:#0a74da;
+    --shadow: 0 8px 20px rgba(0,0,0,0.06);
+    --radius:8px;
+    --gutter:18px;
+    --maxw:1100px;
+  }
+
+  html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; color:var(--text); background:#fff;}
+  .wrap{max-width:var(--maxw);margin:28px auto;padding:0 16px;}
+
+  /* HEADER */
+  .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo{
+    width:170px;height:34px;background:linear-gradient(90deg,#fbeaea,#fff);display:flex;align-items:center;justify-content:center;border-radius:4px;font-weight:700;color:var(--red);
+    box-shadow:var(--shadow);
+  }
+  .top-links{font-size:13px;color:#666;}
+  .search{display:flex;align-items:center;gap:8px;}
+  .search input{padding:8px 10px;border:1px solid #ddd;border-radius:20px;min-width:200px;}
+
+  /* RED BANNER NAV */
+  .banner{background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;box-shadow:var(--shadow);margin:12px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+  .banner .nav{display:flex;gap:14px;font-weight:600;font-size:14px;}
+  .banner .nav a{color:#fff;text-decoration:none;opacity:.95;}
+  .breaking{background:rgba(255,255,255,0.08);padding:6px 10px;border-radius:4px;font-weight:600;font-size:13px;}
+
+  /* LAYOUT */
+  .content{display:flex;gap:var(--gutter);align-items:flex-start;}
+  .col-left, .col-main, .col-right{background:transparent}
+  .col-left{flex:0 0 22%;min-width:180px;}
+  .col-main{flex:1 0 56%;}
+  .col-right{flex:0 0 22%;min-width:220px;}
+
+  /* LEFT - TERBARU */
+  .card{background:var(--card-bg);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:16px;}
+  .terbaru-list{display:flex;flex-direction:column;gap:12px;}
+  .terbaru-item{display:flex;gap:10px;align-items:flex-start;}
+  .thumb{width:72px;height:52px;background:#e6eef8;border-radius:6px;flex-shrink:0;object-fit:cover;}
+  .terbaru-item .tmeta{font-size:13px;color:#666;}
+  .terbaru-item .tt{font-weight:700;font-size:14px;color:#111}
+
+  /* MAIN ARTICLE */
+  .main-hero{display:flex;gap:18px;align-items:flex-start;}
+  .hero-img{width:48%;min-height:220px;background:#ddd;border-radius:8px;object-fit:cover;}
+  .hero-body{width:52%;}
+  .hero-title{font-size:22px;font-weight:800;margin:6px 0 10px;}
+  .hero-excerpt{color:#444;line-height:1.45;margin-bottom:12px;}
+  .meta-row{font-size:13px;color:#888;margin-bottom:8px;}
+  .more-articles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px;}
+  .small-card{display:flex;gap:10px;align-items:center;padding:10px;border-radius:6px;border:1px solid #f0f0f0;background:#fff}
+  .small-card .s-thumb{width:96px;height:60px;background:#eef;border-radius:6px}
+
+  /* RIGHT SIDEBAR */
+  .promo{display:block;padding:0;border-radius:8px;overflow:hidden;border:1px solid #f0f0f0}
+  .promo .pimg{width:100%;height:140px;background:#cfe;border-radius:6px 6px 0 0}
+  .promo .pbody{padding:12px}
+  .popular{margin-top:16px;}
+  .pop-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed #eee;font-size:14px;}
+  .pop-item:last-child{border-bottom:none}
+  .pop-rank{width:28px;height:28px;border-radius:50%;background:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#555}
+
+  /* FOOTER-LIKE thin line below content for balance in mock */
+  .divider{height:10px;background:transparent;margin-top:18px}
+
+  /* RESPONSIVE */
+  @media (max-width:980px){
+    :root{--maxw:900px}
+    .col-left{flex-basis:24%}
+    .col-right{flex-basis:26%}
+  }
+  @media (max-width:760px){
+    .content{flex-direction:column;}
+    .col-left,.col-main,.col-right{flex-basis:auto;width:100%}
+    .hero-img{width:100%;height:220px}
+    .hero-body{width:100%}
+    .main-hero{flex-direction:column}
+    .banner .nav{flex-wrap:wrap;gap:10px}
+    .search input{min-width:120px}
+  }
+
+  /* small visual tweaks for text overflow */
+  .hero-title, .tt{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="header">
+      <div class="brand">
+        <div class="logo">PortalKota</div>
+        <div>
+          <div style="font-weight:700">PortalKota - Berita Lokal & Nasional</div>
+          <div class="top-links">Home · Politik · Bisnis · Pendidikan · Lifestyle · Olahraga · Tekno</div>
+        </div>
+      </div>
+      <div class="search">
+        <input type="search" placeholder="Cari berita, topik, atau lokasi..." aria-label="search"/>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="nav">
+        <a href="#">Berita</a>
+        <a href="#">Daerah</a>
+        <a href="#">Bisnis</a>
+        <a href="#">Edukasi</a>
+        <a href="#">Gaya Hidup</a>
+        <a href="#">Tekno</a>
+        <a href="#">Opini</a>
+      </div>
+      <div class="breaking">Breaking: Pembatasan lalu lintas diberlakukan di beberapa titik kota</div>
+    </div>
+
+    <div class="content">
+      <div class="col-left">
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:10px">Terbaru</div>
+          <div class="terbaru-list">
+            <div class="terbaru-item">
+              <img class="thumb" src="foto wisata.jpg", width='120' height='90'></svg>
+              <div>
+                <div class="tt">Kawasan wisata dibuka kembali, protokol ketat diberlakukan</div>
+                <div class="tmeta">2 jam lalu · Lokal</div>
+              </div>
+            </div>
+
+            <div class="terbaru-item">
+              <img class="thumb" src="foto bahan pokok.jpg",width='120' height='90'></svg>
+              <div>
+                <div class="tt">Harga bahan pokok stabil di pasar tradisional</div>
+                <div class="tmeta">5 jam lalu · Ekonomi</div>
+              </div>
+            </div>
+
+            <div class="terbaru-item">
+              <img class="thumb" src="foto festival budaya.jpg",width='120' height='90'></svg>
+              <div>
+                <div class="tt">Festival seni berjalan lancar dengan protokol kesehatan</div>
+                <div class="tmeta">7 jam lalu · Budaya</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:800;margin-bottom:10px">Sekilas Foto</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="height:80px;background:#eef;border-radius:6px"></div>
+            <div style="height:80px;background:#e9f;border-radius:6px"></div>
+            <div style="height:80px;background:#efe;border-radius:6px"></div>
+            <div style="height:80px;background:#fee;border-radius:6px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-main">
+        <div class="card">
+          <div class="main-hero">
+            <img class="hero-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'></svg>" alt="hero image">
+            <div class="hero-body">
+              <div class="meta-row">Transportasi · 10 Nov 2025</div>
+              <div class="hero-title">Rencana besar jalur sepeda menghubungkan 7 kota penyangga</div>
+              <div class="hero-excerpt">Pemerintah daerah merancang jaringan jalur sepeda terintegrasi yang akan menghubungkan tujuh kota di wilayah metropolitan untuk mengurangi kemacetan dan meningkatkan mobilitas.</div>
+              <div style="font-size:13px;color:#777">Penulis: Redaksi · Dibaca 12.345x</div>
+
+              <div class="more-articles">
+                <div class="small-card">
+                  <div style="flex:1">
+                    <div style="font-weight:700">Startup lokal dapatkan pendanaan seri A</div>
+                    <div style="font-size:13px;color:#666;margin-top:6px">Bisnis · 3 jam lalu</div>
+                  </div>
+                  <div class="s-thumb"></div>
+                </div>
+
+                <div class="small-card">
+                  <div style="flex:1">
+                    <div style="font-weight:700">Dampak cuaca terhadap hasil panen musim ini</div>
+                    <div style="font-size:13px;color:#666;margin-top:6px">Pertanian · 6 jam lalu</div>
+                  </div>
+                  <div class="s-thumb"></div>
+                </div>
+
+                <div class="small-card">
+                  <div style="flex:1">
+                    <div style="font-weight:700">Kegiatan sosial di pasar minggu lalu</div>
+                    <div style="font-size:13px;color:#666;margin-top:6px">Lokal · 8 jam lalu</div>
+                  </div>
+                  <div class="s-thumb"></div>
+                </div>
+
+                <div class="small-card">
+                  <div style="flex:1">
+                    <div style="font-weight:700">Perkembangan vaksin terbaru untuk penyakit X</div>
+                    <div style="font-size:13px;color:#666;margin-top:6px">Kesehatan · 1 hari lalu</div>
+                  </div>
+                  <div class="s-thumb"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div style="font-weight:800;margin-bottom:10px">Editor Picks</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="flex:1 1 30%;min-width:200px;padding:12px;border-radius:8px;border:1px solid #f0f0f0">
+              <div style="height:110px;background:#f1f4fb;border-radius:6px;margin-bottom:10px"></div>
+              <div style="font-weight:700">Kajian mendalam: Infrastruktur publik</div>
+              <div style="font-size:13px;color:#666;margin-top:6px">Analisis · 2 hari lalu</div>
+            </div>
+
+            <div style="flex:1 1 30%;min-width:200px;padding:12px;border-radius:8px;border:1px solid #f0f0f0">
+              <div style="height:110px;background:#f9efe8;border-radius:6px;margin-bottom:10px"></div>
+              <div style="font-weight:700">Panduan: Hemat energi di rumah</div>
+              <div style="font-size:13px;color:#666;margin-top:6px">Gaya Hidup · 3 hari lalu</div>
+            </div>
+
+            <div style="flex:1 1 30%;min-width:200px;padding:12px;border-radius:8px;border:1px solid #f0f0f0">
+              <div style="height:110px;background:#eef6ee;border-radius:6px;margin-bottom:10px"></div>
+              <div style="font-weight:700">Teknologi berbasis komunitas lokal</div>
+              <div style="font-size:13px;color:#666;margin-top:6px">Tekno · 4 hari lalu</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-right">
+        <div class="card promo">
+          <div class="pimg"></div>
+          <div class="pbody">
+            <div style="font-weight:800">Promo: Paket Liburan Hemat</div>
+            <div style="font-size:13px;color:blue;margin-top:8px">Diskon hingga 40% untuk pemesanan sebelum akhir bulan.</div>
+            <div style="margin-top:12px"><button style="padding:10px 12px;border-radius:6px;border:none;background:var(--accent);color:#fff;cursor:pointer">Lihat Penawaran</button></div>
+          </div>
+        </div>
+
+        <div class="card popular">
+          <div style="font-weight:800;margin-bottom:10px">Paling Populer</div>
+          <div class="pop-item"><div class="pop-rank">1</div><div style="margin-left:8px">Kebijakan baru transportasi publik menuai protes</div></div>
+          <div class="pop-item"><div class="pop-rank">2</div><div style="margin-left:8px">Kenaikan harga BBM: Dampak ke UMKM</div></div>
+          <div class="pop-item"><div class="pop-rank">3</div><div style="margin-left:8px">Langkah kota dalam menghadapi banjir musiman</div></div>
+          <div class="pop-item"><div class="pop-rank">4</div><div style="margin-left:8px">Tips aman bersepeda di jalan raya</div></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div style="font-weight:800;margin-bottom:10px">Ikuti Kami</div>
+          <div style="display:flex;gap:8px">
+            <div style="width:36px;height:36px;border-radius:6px;background:#eef;display:inline-flex;align-items:center;justify-content:center">F</div>
+            <div style="width:36px;height:36px;border-radius:6px;background:#eef;display:inline-flex;align-items:center;justify-content:center">T</div>
+            <div style="width:36px;height:36px;border-radius:6px;background:#eef;display:inline-flex;align-items:center;justify-content:center">Y</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="divider"></div>
+  </div>
+</body>
+</html>

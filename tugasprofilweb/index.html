@@ -1,0 +1,103 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>profil mahasiswa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Profil mahasiswa</h1>
+      <button id="add-profile" class="btn">Tambah Profil</button>
+    </header>
+
+    <section id="profiles" class="profiles">
+      <!-- Example profile card (will be replaced/duplicated by JS) -->
+      <article class="card" data-id="1">
+        <div class="avatar" aria-hidden="true">
+          <!-- simple inline SVG avatar -->
+          <svg viewBox="0 0 100 100" role="img" aria-label="avatar">
+            <circle cx="50" cy="30" r="18" fill="currentColor" opacity="0.12"></circle>
+            <path d="M20 88c0-18 18-32 30-32s30 14 30 32" fill="currentColor" opacity="0.08"></path>
+          </svg>
+        </div>
+
+        <div class="card-body">
+          <h2 class="name">tygie muhammad yarif</h2>
+          <dl class="meta">
+            <div>
+              <dt>NIM</dt>
+              <dd class="nim">251011700631</dd>
+            </div>
+            <div>
+              <dt>Kelas</dt>
+              <dd class="kelas">01SIFP011</dd>
+            </div>
+            <div>
+              <dt>Alamat</dt>
+              <dd class="alamat">komplek kopri </dd>
+            </div>
+            <div>
+              <dt>Hobi</dt>
+              <dd class="hobi">Gaming</dd>
+            </div>
+            <div>
+              <dt>Jurusan</dt>
+              <dd class="jurusan">sistem informasi</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn edit">Edit</button>
+          <button class="btn delete">Hapus</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Modal for add / edit profile -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Tambah / Edit Profil</h3>
+      <form id="profile-form" autocomplete="off">
+        <input type="hidden" name="id" />
+        <label>
+          Nama
+          <input name="name" required />
+        </label>
+        <label>
+          NIM
+          <input name="nim" inputmode="numeric" pattern="\d*" />
+        </label>
+        <label>
+          Kelas
+          <input name="kelas" />
+        </label>
+        <label>
+          Alamat
+          <input name="alamat" />
+        </label>
+        <label>
+          Hobi (pisahkan dengan koma)
+          <input name="hobi" />
+        </label>
+        <label>
+          Jurusan
+          <input name="jurusan" />
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn primary">Simpan</button>
+          <button type="button" id="cancel" class="btn">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

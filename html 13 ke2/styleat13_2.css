@@ -1,0 +1,11 @@
+#wrapper {width: 1000px; height: 750px; background: grey; margin-top: 10px; margin-left: 10px; margin-bottom: 10px; margin-right: 10px; padding: 10px; }
+#menu{ margin-bottom: 10px; height: 50px; width: 750px; background: aqua; float: left; }
+#pencarian{ margin-bottom: 10px; margin-left: 50px; height: 50px; width: 200px; background: red; float: left;}
+#logo { height:150px; width:150px; background:yellow; float:left; margin-bottom:10px; margin-right:10px; }
+#header{ margin-bottom: 10px; height: 150px; width: 810px; background: green; float: left; padding: 10px;}
+#nav { height:50px; width:1000px; background:aqua; float:left; margin-bottom:10px; clear:both; }
+#berita1 { width:250px; height:250px; background:blue; float:left; margin:10px 10px 10px 0; }
+#berita2 { width:250px; height:250px; background:blue; float:left; margin-bottom:10px; margin-right:20px; }
+#berita3 { width:250px; height:250px; background:blue; float:left; margin-bottom:10px; margin-right:20px; }
+#login { width:200px; height:200px; background:brown; float:left; margin-bottom:10px; }
+#footer{ margin-bottom: 10px; height: 150px; width: 1000px; background: aqua; float: left; padding: 0px; }
